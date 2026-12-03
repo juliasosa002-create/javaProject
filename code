@@ -1,0 +1,96 @@
+
+
+import java.util.*;
+
+public class Main{
+    static Scanner scanner = new Scanner(System.in);
+
+    public static void main(String[] args){
+
+     int choice;
+         
+    do{
+    System.out.println("\n Make a selection:");
+    System.out.println("1. Ticket Information");
+    System.out.println("2. Locations");
+    System.out.println("3. FAQ");
+    System.out.println("4. Whats New\n");
+
+        choice = scanner.nextInt();
+    
+
+    switch (choice){
+    case 1:
+        System.out.println("Ticket Information:");
+        ticketInformation();
+        break;
+    case 2:
+        System.out.println("Locations:");
+            locations();
+        break;
+     case 3:
+        System.out.println("FAQ:");
+            frequentQuestions();
+        break;
+    case 4:
+        System.out.println("Whats New:");
+        whatsNew();
+        break;
+    default:
+            System.out.print("Invalid Selection");
+    }
+    } while (choice != 5);
+
+        scanner.close();
+   
+}
+
+public static void ticketInformation(){
+    double price;
+    System.out.print("What is your age?");
+    
+    int age = scanner.nextInt();
+
+    if(age < 16){
+        price = 75.00;
+        System.out.println("Tickets are $" + price + "\n");
+    } else {
+        price = 100.00;
+        System.out.println("Tickets are $" + price + "\n");
+    }
+    
+}
+
+public static void locations(){
+    System.out.println("Choose a location:");
+
+     System.out.println("1. Florida");
+     System.out.println("2. Kentucky");
+     System.out.println("3. Bermuda Triangle");
+
+    int location = scanner.nextInt();
+
+    switch(location){           
+    case 1:
+        System.out.print("1375 East Buena Vista Drive, Lake Buena Vista, Florida, 32830\n");
+        break;
+    case 2:
+        System.out.print("2932 KY-849, Melber, KY 42069\n");
+        break;
+     case 3:
+        System.out.print("25°N, 71°W, Western North Atlantic Ocean\n");
+        break;
+    default:
+            System.out.print("Invalid Selection");
+    }
+}
+
+public static void frequentQuestions(){
+    System.out.print("\n Q: Can my 1 month old baby ride the Flaming Ferris Wheel of Doom and Destruction\u2122?\n A: unfortunately children under 3 years of age are not permitted at our parks.\n \n Q: When is the park open?\n A: Our regular business hours are 10:00am-10pm\n all parks close at 8pm during the holidays.\n \n Q: Can I bring a bag into the parks?\n A: Our bag policy states that only small bags 8 x 10' are allowed.");
+    
+}
+
+public static void whatsNew(){
+    System.out.print("Due to unforseen weather issues, many rides at our Florida location will be shut down for maintenance, we urge guests to consider traveling to our Bermuda Triangle location instead.\n \n New Ride Alert! Head over to our Kentucky location and step into the joyful world of (evil)Alice in wonderland!\n \n Black Friday Deals: all tickets are 10% off for exactly 3 hours 11/26! Don't miss out!\n");
+}
+}
